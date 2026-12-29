@@ -1,8 +1,10 @@
 # AnkaBridge
 
+**[Open AnkaBridge in your browser](https://neutralkarki-sketch.github.io/anka-bridge/)** · No download or sign-in required.
+
 Convert Nepali (Devanagari) digits and English (ASCII) digits in both directions. Use the offline converter for spreadsheet cells or embed the four small JavaScript functions in a form.
 
-**नेपाली र अङ्ग्रेजी अङ्क सजिलै बदल्नुहोस्।** इन्टरनेटबिना पनि चल्छ। फोल्डरमा रहेको `index.html` खोल्नुहोस् र आफ्नो पाठ टाँस्नुहोस्।
+**नेपाली र अङ्ग्रेजी अङ्क सजिलै बदल्नुहोस्।** [अनलाइन प्रयोग गर्नुहोस्](https://neutralkarki-sketch.github.io/anka-bridge/)। इन्टरनेटबिना पनि चल्छ। फोल्डरमा रहेको `index.html` खोल्नुहोस् र आफ्नो पाठ टाँस्नुहोस्।
 
 | Task | Input | Result |
 | --- | --- | --- |
