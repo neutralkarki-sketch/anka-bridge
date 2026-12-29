@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AnkaBridge · Nepali digit converter</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142d32;--muted:#506568;--green:#006554;--border:#d3ded9}
+body{margin:0;background:#f6f7f2;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header,footer{max-width:1060px;margin:auto;padding:0 24px}
+header,footer,.line,.tools,.modes,.brand,button{display:flex;align-items:center;gap:10px}
+header,footer,.line{justify-content:space-between}
+header{height:90px}
+.brand{font-weight:780;letter-spacing:-.8px;font-size:22px}
+.logo{background:var(--green);border-radius:12px;padding:6px}
+.small,footer,.tools{font-size:14px;color:var(--muted)}
+.small:before{content:'';display:inline-block;background:#13806b;width:8px;height:8px;border-radius:50%;margin-right:8px}
+h1{font-size:clamp(34px,5vw,57px);line-height:1.1;letter-spacing:-.05em;margin:44px 0 12px}
+h1 span{color:var(--green)}
+p{margin:0 0 28px;color:var(--muted);font-size:17px}
+button,select{font:inherit;color:inherit;border:1px solid var(--border);background:white;border-radius:10px;padding:9px 14px;cursor:pointer;font-size:14px;font-weight:600}
+button:hover:not(:disabled){border-color:var(--green);color:var(--green)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #cf7b2c;outline-offset:3px}
+.modes{background:#e5ebe5;padding:4px;border-radius:12px;gap:3px}
+.modes button{background:transparent;border:1px solid transparent}
+.modes button[aria-pressed=true]{background:white;box-shadow:0 2px 4px #22362c15;color:var(--green)}
+.options{flex-wrap:wrap;margin:16px 0}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article{background:white;border:1px solid var(--border);border-radius:19px;min-width:0;padding:20px;box-shadow:0 4px 14px #28423b06}
+article:last-child{background:#e3f2eb;border-color:#c4ddd3}
+label{font-size:14px;font-weight:650}
+textarea{width:100%;display:block;margin:20px 0;font:500 23px/1.65 system-ui,"Noto Sans Devanagari",sans-serif;background:transparent;border:none;resize:vertical;padding:0;min-height:160px;color:var(--ink)}
+#result{color:#005846}
+.action{background:var(--green);color:white;border-color:var(--green)}
+button.action:hover:not(:disabled){background:#064c42;color:white}
+article .line:first-child{min-height:42px}
+article .line:last-child{border-top:1px solid #1b493324;padding-top:14px;min-height:57px}
+.tools{flex-wrap:wrap}
+.tools button{background:transparent;font-weight:500}
+#examples{margin:21px 0 36px}
+#error{color:#942719;margin:8px 0}
+footer{border-top:1px solid var(--border);padding-top:18px;padding-bottom:22px;flex-wrap:wrap;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:740px){
+.panels{grid-template-columns:1fr;gap:12px}
+header,main,footer{padding-left:16px;padding-right:16px}
+header{height:68px}.small{font-size:12px}
+h1{margin-top:18px}p{font-size:15px;margin-bottom:18px}
+textarea{font-size:20px;min-height:95px;height:105px;margin:12px 0}
+article{padding:14px}
+button,select{padding:8px 10px}
+.brand{font-size:18px}.logo{width:34px;height:34px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<svg class="logo" width="40" height="40" viewBox="0 0 28 28" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+<path d="M3 21V8m22 13V8M3 11c7 11 15 11 22 0M2 21h24M9 17v4m10-4v4"/>
+</svg>AnkaBridge</div>
+<span class="small">Works offline</span>
+</header>
+<main>
+<h1>Nepali digits <span>⇄</span> English digits</h1>
+<p id="hint">Paste text or spreadsheet cells. Only the digits change.</p>
+<div class="line options">
+<div class="modes" role="group" aria-label="Conversion mode">
+<button id="textMode" aria-pressed="true">Text &amp; tables</button>
+<button id="numberMode" aria-pressed="false">Single number</button>
+</div>
+<div class="tools" id="settings" hidden>
+<label for="grouping">Commas</label>
+<select id="grouping">
+<option value="ne">Nepali · 12,34,567</option>
+<option value="western">Western · 1,234,567</option>
+<option value="none">None · 1234567</option>
+</select>
+</div>
+</div>
+<div class="panels">
+<article>
+<div class="line"><label for="input">Your input</label><button id="clear">Clear</button></div>
+<textarea id="input" spellcheck="false" aria-describedby="hint error" placeholder="Type or paste here…" dir="auto"></textarea>
+<div class="line tools"><span id="count"></span><button id="reverse" title="Use the output as input and switch digits">⇄ Reverse</button></div>
+</article>
+<article>
+<div class="line"><label for="result">Result</label>
+<select id="digits" aria-label="Output digits"><option value="en">English · 123</option><option value="ne">Nepali · १२३</option></select></div>
+<textarea id="result" spellcheck="false" readonly aria-label="Converted output" placeholder="Your result appears here" dir="auto"></textarea>
+<div class="line tools"><span id="status" role="status"></span>
+<button class="action" id="copy"><svg width="16" height="16" viewBox="0 0 18 18" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="10" height="10" rx="2"/><path d="M3 12H2V2h10v1"/></svg>Copy result</button></div>
+</article>
+</div>
+<div id="error" role="alert"></div>
+<div class="tools" id="examples">Try an example
+<button id="idDemo">Student ID</button><button id="tableDemo">Table</button><button id="amountDemo">Large number</button>
+</div>
+</main>
+<footer><span>All conversion happens on this device.</span><span>AnkaBridge · v0.1.0 · MIT</span></footer>
+<script type="module">
+/* LIBRARY */
+
+const byId = id => document.getElementById(id);
+const input = byId('input'), result = byId('result');
+const digits = byId('digits'), grouping = byId('grouping');
+let numberMode = false;
+let revision = 0;
+
+function update() {
+  revision++;
+  const text = input.value;
+  const count = (text.match(/[0-9०-९]/g) || []).length;
+  byId('count').textContent = count + (count === 1 ? ' digit' : ' digits');
+  byId('error').textContent = '';
+  result.value = '';
+  try {
+    if (text && numberMode) {
+      result.value = formatDecimal(text, {digits: digits.value, grouping: grouping.value});
+    } else if (text) {
+      result.value = digits.value === 'ne' ? toNepali(text) : toEnglish(text);
+    }
+  } catch (err) {
+    byId('error').textContent = err.message;
+  }
+  input.setAttribute('aria-invalid', String(Boolean(byId('error').textContent)));
+  byId('copy').disabled = byId('reverse').disabled = !result.value;
+  byId('status').textContent = result.value && result.value === text ? 'Already matches' : '';
+  byId('clear').disabled = !text;
+}
+
+function setMode(single) {
+  numberMode = single;
+  byId('textMode').setAttribute('aria-pressed', String(!single));
+  byId('numberMode').setAttribute('aria-pressed', String(single));
+  byId('settings').hidden = !single;
+  byId('hint').textContent = single
+    ? 'Enter one decimal without a currency symbol. Choose how to group the digits.'
+    : 'Paste text or spreadsheet cells. Only the digits change.';
+  update();
+}
+
+function example(value, target = 'en', single = false) {
+  input.value = value;
+  digits.value = target;
+  grouping.value = 'ne';
+  setMode(single);
+}
+input.oninput = digits.onchange = grouping.onchange = update;
+byId('numberMode').onclick = () => setMode(true);
+byId('textMode').onclick = () => setMode(false);
+byId('clear').onclick = () => { input.value = ''; update(); input.focus(); };
+byId('reverse').onclick = () => {
+  input.value = result.value;
+  digits.value = digits.value === 'ne' ? 'en' : 'ne';
+  update();
+};
+byId('copy').onclick = async () => {
+  const current = revision;
+  try {
+    await navigator.clipboard.writeText(result.value);
+    if (current === revision) byId('status').textContent = 'Copied!';
+  } catch {
+    if (current !== revision) return;
+    result.select();
+    byId('status').textContent = 'Selected. Use Copy on your device.';
+  }
+};
+byId('idDemo').onclick = () => example('विद्यार्थी नं. ००४२\nकक्षा ८ • समूह २');
+byId('tableDemo').onclick = () => example('Item\tQty\tRate\nPen\t12\t15.00\nBook\t08\t250.50', 'ne');
+byId('amountDemo').onclick = () => example('12345678.90', 'ne', true);
+byId('idDemo').click();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "anka-bridge",
+  "version": "0.1.0",
+  "description": "Convert Devanagari and ASCII digits and format exact decimal strings with Nepali grouping.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": "./index.js",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/build-demo.js"
+  }
+}
