@@ -12,6 +12,10 @@ Convert Nepali (Devanagari) digits and English (ASCII) digits in both directions
 | Keep the original punctuation | +977-01 | +९७७-०१ |
 | Group a large decimal in lakhs and crores | 12,345,678.90 | १,२३,४५,६७८.९० |
 
+[![AnkaBridge converts student number ००४२ to 0042 while keeping the leading zeros.](preview.png)](https://neutralkarki-sketch.github.io/anka-bridge/)
+
+[Report a problem or suggest an improvement](https://github.com/neutralkarki-sketch/anka-bridge/issues/new/choose) in English or Nepali. Please use example data only.
+
 ## Try it offline
 
 1. Download the source ZIP, extract it and open **index.html** in a modern browser. No server or installation is required.

@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<link rel="canonical" href="https://neutralkarki-sketch.github.io/anka-bridge/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://neutralkarki-sketch.github.io/anka-bridge/">
+<meta property="og:title" content="AnkaBridge · Nepali and English digit converter">
+<meta property="og:description" content="Convert digits in spreadsheet cells or text. Keep leading zeros and format large numbers in lakhs and crores.">
+<meta property="og:image" content="https://neutralkarki-sketch.github.io/anka-bridge/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AnkaBridge converts student number ००४२ to 0042 while keeping the leading zeros.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Convert digits in spreadsheet cells or text. Keep leading zeros and format large numbers in lakhs and crores.">
 <title>AnkaBridge · Nepali digit converter</title>
 <style>
 *{box-sizing:border-box}
@@ -54,6 +65,13 @@ article{padding:14px}
 button,select{padding:8px 10px}
 .brand{font-size:18px}.logo{width:34px;height:34px}
 }
+
+.project-links{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.project-links a{color:inherit;text-underline-offset:3px;font-weight:600}
+.project-links button{padding:7px 12px;font-size:13px;color:inherit}
+#shareNote{width:100%;overflow-wrap:anywhere}
+#shareNote:empty{display:none}
+@media print{.project-links,#shareNote{display:none}}
 </style>
 </head>
 <body>
@@ -100,7 +118,15 @@ button,select{padding:8px 10px}
 <button id="idDemo">Student ID</button><button id="tableDemo">Table</button><button id="amountDemo">Large number</button>
 </div>
 </main>
-<footer><span>All conversion happens on this device.</span><span>AnkaBridge · v0.1.0 · MIT</span></footer>
+<footer>
+<span>All conversion happens on this device.</span>
+<div class="project-links">
+<a href="https://github.com/neutralkarki-sketch/anka-bridge" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<a href="https://github.com/neutralkarki-sketch/anka-bridge/issues/new/choose" target="_blank" rel="noopener noreferrer">Give feedback ↗</a>
+<button type="button" id="shareTool">Share AnkaBridge</button>
+</div>
+<span id="shareNote" role="status"></span>
+</footer>
 <script type="module">
 /* LIBRARY */
 
@@ -173,6 +199,27 @@ byId('idDemo').onclick = () => example('विद्यार्थी नं. �
 byId('tableDemo').onclick = () => example('Item\tQty\tRate\nPen\t12\t15.00\nBook\t08\t250.50', 'ne');
 byId('amountDemo').onclick = () => example('12345678.90', 'ne', true);
 byId('idDemo').click();
+
+// Only share the public home page, never form contents or URL parameters.
+const publicPage = 'https://neutralkarki-sketch.github.io/anka-bridge/';
+document.getElementById('shareTool').onclick = async () => {
+  const status = document.getElementById('shareNote');
+  status.textContent = '';
+  if (navigator.share) {
+    try {
+      await navigator.share({title:'AnkaBridge', url:publicPage});
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(publicPage);
+    status.textContent = 'Link copied. Your inputs stayed on this device.';
+  } catch {
+    status.textContent = 'Copy this link to share the tool — ' + publicPage;
+  }
+};
 </script>
 </body>
 </html>
