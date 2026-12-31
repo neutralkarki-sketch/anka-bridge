@@ -16,6 +16,8 @@ Convert Nepali (Devanagari) digits and English (ASCII) digits in both directions
 
 [Report a problem or suggest an improvement](https://github.com/neutralkarki-sketch/anka-bridge/issues/new/choose) in English or Nepali. Please use example data only.
 
+**More free tools** — [QuoteSheet · create an NPR quotation](https://neutralkarki-sketch.github.io/cutbench/quotesheet/) · [CutBench · plan cuts](https://neutralkarki-sketch.github.io/cutbench/)
+
 ## Try it offline
 
 1. Download the source ZIP, extract it and open **index.html** in a modern browser. No server or installation is required.
